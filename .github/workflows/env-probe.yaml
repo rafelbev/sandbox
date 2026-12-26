@@ -1,0 +1,14 @@
+name: env-probe
+on: workflow_dispatch
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - run: |
+          echo "GITHUB_TOKEN set: $([ -n "${GITHUB_TOKEN:-}" ] && echo yes || echo no)"
+          echo "len: ${#GITHUB_TOKEN}"
+          gh api user --jq .login || true
