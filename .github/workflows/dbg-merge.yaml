@@ -1,0 +1,22 @@
+name: dbg-merge
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR number
+        required: true
+permissions: {}
+jobs:
+  dbg:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+        run: |
+          echo "actor: $(gh api user --jq .login 2>&1)"
+          echo "--- REST merge attempt ---"
+          gh api -X PUT "repos/rafelbev/sandbox/pulls/${{ inputs.pr }}/merge" 2>&1 | head -8
+          echo "rc=$?"
