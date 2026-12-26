@@ -1,0 +1,17 @@
+name: dbg-merge
+on:
+  pull_request:
+permissions: {}
+jobs:
+  dbg:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+        run: |
+          echo "actor: $(gh api user --jq .login 2>&1)"
+          echo "--- REST merge attempt ---"
+          gh api -X PUT "repos/rafelbev/sandbox/pulls/7/merge" 2>&1 | head -8
